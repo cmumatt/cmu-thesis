@@ -1,0 +1,227 @@
+% Dissertation Macros and Definitions
+% Composite Software Testing - Matthew C. Davis
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/dissertation-macros}[2026/10/27 Custom Dissertation Macros]
+
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{tcolorbox}
+\RequirePackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, backgrounds}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs}
+\RequirePackage{listings}
+\RequirePackage{soul}
+\RequirePackage{makecell}
+\RequirePackage{cleveref}
+
+% --- Cross-Reference Formatting for Cleveref ---
+\crefname{chapter}{chapter}{chapters}
+\Crefname{chapter}{Chapter}{Chapters}
+\crefname{appendix}{appendix}{appendices}
+\Crefname{appendix}{Appendix}{Appendices}
+\crefname{section}{section}{sections}
+\Crefname{section}{Section}{Sections}
+\crefname{subsection}{section}{sections}
+\Crefname{subsection}{Section}{Sections}
+\crefname{subsubsection}{section}{sections}
+\Crefname{subsubsection}{Section}{Sections}
+
+% --- Color Definitions ---
+\definecolor{darkgreen}{rgb}{0.0, 0.5, 0.0}
+\definecolor{TealBlue}{RGB}{54, 117, 136}
+\definecolor{Orange}{RGB}{242,101,34}
+\definecolor{Olivegreen}{RGB}{109,113,46}
+\definecolor{OliveGreen}{RGB}{109,113,46}
+\definecolor{mycolor}{RGB}{195,195,195}
+\definecolor{Goldenrod}{RGB}{218,165,32}
+
+% --- TColorBoxes ---
+\tcbuselibrary{skins,breakable}
+
+\newtcolorbox{hightitle}[2][]{
+    title={#2},
+    left=6pt,
+    right=6pt,
+    top=12pt,
+    bottom=6pt,
+    fonttitle=\bfseries,
+    coltitle=white,
+    center title,
+    breakable,
+    pad at break*=6pt,
+    colframe=mycolor!50!black,
+    enhanced, 
+    drop fuzzy shadow
+}
+
+\newtcolorbox{highlight}[1][]{
+    left=6pt,
+    right=6pt,
+    top=6pt,
+    bottom=4pt,
+    fonttitle=\bfseries,
+    center title,
+    colframe=mycolor!50!black
+}
+
+% --- Block Quote Environments ---
+% 1. Elegant blockquote: left vertical accent bar, indented, slightly smaller text
+\newtcolorbox{longquote}[1][]{
+    blanker,
+    breakable,
+    left=1.5em,
+    right=1em,
+    top=0.4em,
+    bottom=0.4em,
+    borderline west={2.5pt}{0pt}{gray!50},
+    fontupper=\small\itshape\setstretch{1.1},
+    parbox=false,
+    #1
+}
+
+% 2. Callout / Participant Quote with optional author or participant tag
+% Usage: \begin{participantquote}{P25.Q11} "Quote text..." \end{participantquote}
+\newtcolorbox{participantquote}[2][]{
+    blanker,
+    breakable,
+    left=1.5em,
+    right=1em,
+    top=0.4em,
+    bottom=0.4em,
+    borderline west={2.5pt}{0pt}{TealBlue!70!black},
+    fontupper=\small\itshape\setstretch{1.1},
+    after upper={\ifstrempty{#2}{}{\par\nopagebreak\vspace{0.3em}\raggedleft\normalfont\footnotesize\textbf{--- #2}\par}},
+    parbox=false,
+    #1
+}
+
+% Redefined standard quote environment: single-spaced, slightly smaller, properly indented
+\renewenvironment{quote}{%
+    \list{}{%
+        \leftmargin=2em%
+        \rightmargin=1.5em%
+        \topsep=0.4em%
+        \partopsep=0pt%
+        \parsep=0pt%
+    }%
+    \small\itshape\setstretch{1.1}%
+    \item\relax
+}{%
+    \endlist
+}
+
+% --- Status & Test Indicators ---
+\providecommand{\timeout}{\textsf{\textbf{\small{TIMEOUT}}}}
+\providecommand{\error}{\textsf{\textbf{\small{ERROR}}}}
+\providecommand{\nanofuzz}{\textsc{NaNofuzz}}
+
+% --- TestLoop Environments & Counters ---
+\newcounter{meas}
+\setcounter{meas}{0}
+\newenvironment{measenum}{%
+    \begin{enumerate}[leftmargin=0.8cm,label=\textbf{TD\arabic*.}]
+        \itemsep0.2em 
+        \setcounter{enumi}{\value{meas}}
+}{%
+        \setcounter{meas}{\value{enumi}}
+    \end{enumerate}
+}
+
+\newcounter{outcome}
+\setcounter{outcome}{0}
+\newenvironment{outcomeenum}{%
+    \begin{enumerate}[leftmargin=0.8cm,label=\textbf{M\arabic*.}]
+        \itemsep0.2em 
+        \setcounter{enumi}{\value{outcome}}
+}{%
+        \setcounter{outcome}{\value{enumi}}
+    \end{enumerate}
+}
+
+\newenvironment{measenum*}[1]{%
+    \begin{enumerate}[leftmargin=0.8cm,label=\textbf{#1\arabic*.}]
+        \itemsep0.2em 
+}{%
+        \setcounter{meas}{\value{enumi}}
+    \end{enumerate}
+}
+
+\newenvironment{tightemize}{%
+    \begin{itemize}[leftmargin=0.4cm]
+}{%
+    \end{itemize}
+}
+
+\newenvironment{tightenumerate}{%
+    \begin{enumerate}[leftmargin=0.4cm]
+}{%
+    \end{enumerate}
+}
+
+\def\wider{%
+   \advance\leftskip -\parindent
+   \advance\rightskip -\parindent
+}
+
+\providecommand{\generation}[1]{\colorbox{Goldenrod!50}{#1}}
+\providecommand{\toolcount}{7 }
+\providecommand{\stepcount}{7 }
+\providecommand{\analysiscount}{? }
+\providecommand{\dimensioncount}{8 }
+\providecommand{\descriptorcount}{10 }
+\providecommand{\itemx}[1]{\item[{#1}]}
+
+% --- Collaborative & Note Annotations ---
+\providecommand{\nb}[3]{%
+    {\colorbox{#2}{\bfseries\sffamily\scriptsize\textcolor{white}{#1}}}{%
+        \textcolor{#2}{\sf\small\textit{#3}}%
+    }%
+}
+\providecommand{\todo}[1]{\nb{TODO:}{red}{#1}}
+\providecommand{\authornote}[1]{\nb{Author:}{TealBlue}{#1}}
+\providecommand{\advisornote}[1]{\nb{Advisor:}{OliveGreen}{#1}}
+\providecommand{\collabnote}[1]{\nb{Collaborator:}{Orange}{#1}}
+
+% --- Circled Text Macro (Callouts in text and listings) ---
+\providecommand{\comma}{,}
+\providecommand{\circled}[1]{%
+    \tikz[baseline=(char.base)]{%
+    \node[shape=circle,draw,inner sep=1.5pt,font=\sffamily\bfseries] (char) {#1};}%
+}
+
+% --- ACM Compatibility Definitions ---
+\providecommand{\Description}[2][]{}
+\providecommand{\authorsaddresses}[1]{}
+\providecommand{\startPage}[1]{}
+\providecommand{\acmConference}[4][]{}
+\providecommand{\acmJournal}[1]{}
+\providecommand{\acmVolume}[1]{}
+\providecommand{\acmNumber}[1]{}
+\providecommand{\acmArticle}[1]{}
+\providecommand{\acmYear}[1]{}
+\providecommand{\acmMonth}[1]{}
+\providecommand{\acmDOI}[1]{}
+\providecommand{\setcopyright}[1]{}
+\providecommand{\copyrightyear}[1]{}
+\providecommand{\acmPrice}[1]{}
+\providecommand{\acmISBN}[1]{}
+\providecommand{\orcid}[1]{}
+\providecommand{\affiliation}[1]{}
+\providecommand{\institution}[1]{}
+\providecommand{\department}[2][]{}
+\providecommand{\city}[1]{}
+\providecommand{\state}[1]{}
+\providecommand{\country}[1]{}
+\providecommand{\email}[1]{}
+\providecommand{\ccsdesc}[2][]{}
+\providecommand{\keywords}[1]{\textbf{Keywords:} #1}
+\providecommand{\received}[1]{}
+\providecommand{\authornotemark}[1][]{}
+\providecommand{\settopmatter}[1]{}
+
+\newenvironment{CCSXML}{}{}
+\newenvironment{acks}{\section*{Acknowledgements}}{}
+\newenvironment{teaserfigure}{\begin{figure}[htbp]}{\end{figure}}
+
+\endinput

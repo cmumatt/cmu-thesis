@@ -1,0 +1,44 @@
+\begin{tikzpicture}[
+    node distance=1.5cm and 2.0cm,
+    box/.style={
+        rectangle,
+        draw=black!70,
+        fill=TealBlue!10,
+        thick,
+        rounded corners=3pt,
+        minimum width=2.8cm,
+        minimum height=1.0cm,
+        align=center,
+        font=\small\sffamily
+    },
+    accentbox/.style={
+        rectangle,
+        draw=Goldenrod!80!black,
+        fill=Goldenrod!15,
+        thick,
+        rounded corners=3pt,
+        minimum width=2.8cm,
+        minimum height=1.0cm,
+        align=center,
+        font=\small\sffamily\bfseries
+    },
+    arrow/.style={
+        -{Stealth[length=2.5mm]},
+        thick,
+        draw=black!75
+    }
+]
+
+    % Nodes
+    \node[box] (input) {Input Specification};
+    \node[accentbox, right=of input] (core) {Processing Core};
+    \node[box, right=of core] (output) {Verified Results};
+    \node[box, below=1.2cm of core] (feedback) {Feedback Loop};
+
+    % Arrows
+    \draw[arrow] (input) -- node[above, font=\footnotesize\sffamily] {data} (core);
+    \draw[arrow] (core) -- node[above, font=\footnotesize\sffamily] {eval} (output);
+    \draw[arrow] (core) -- node[right, font=\footnotesize\sffamily] {metrics} (feedback);
+    \draw[arrow] (feedback) -| node[near end, left, font=\footnotesize\sffamily] {refine} (input);
+
+\end{tikzpicture}

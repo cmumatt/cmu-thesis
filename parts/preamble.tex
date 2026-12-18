@@ -1,0 +1,143 @@
+% =====================================================================
+% TECHNICAL PREAMBLE AND SETUP
+% All package installations, typography, and low-level styling live here.
+% =====================================================================
+
+% --- Core Thesis Class Styles ---
+% [insane] turns off strict OGS checks for modern TeXLive/Overleaf workflows
+% [nolabel] ensures \thetable and \thefigure return just numbers (e.g. 2.1)
+%           preventing duplicate "Table Table 2.1" when using cleveref / Table~\ref
+\usepackage[insane,nolabel]{style/cmu-thesis}
+
+% --- Accessibility Fallbacks (tagpdf stubs for TeXLive/Overleaf stability) ---
+\providecommand{\tagstructbegin}[1]{}
+\providecommand{\tagstructend}{}
+
+% --- Multi-page Tables and Math ---
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{wrapfig}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{pdflscape}
+\usepackage{rotating}
+
+% --- Typography, Micro-typographic Refinements, and Paragraph Formatting ---
+\usepackage{microtype}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt plus 1pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\brokenpenalty=10000
+\linepenalty=1000
+\hyphenpenalty=500                    
+
+% Discourage excessive hyphenation and dangling last lines
+\setlength{\parfillskip}{3em plus 1fil} % Require at least 3em on the final line
+\emergencystretch 3em
+
+% --- Float Placement Relaxations (Prevents floats from dumping at chapter ends) ---
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.65}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+% --- Citations & Hyperlinks ---
+\usepackage[numbers,sort&compress]{natbib}
+\setcitestyle{citesep={,\penalty 9999\ }}
+\usepackage[
+    colorlinks=true, 
+    linkcolor=blue,
+    urlcolor=blue, 
+    citecolor=blue
+]{hyperref}
+
+\makeatletter
+\def\Hy@colorlink#1{%
+  \begingroup
+  \bfseries
+  \color{#1}%
+}
+\makeatother
+
+% --- Code Listings ---
+\usepackage{listings}
+
+% Default code listing appearance: borders, line numbers, clean typography
+\lstset{
+   extendedchars=true,
+   basicstyle=\footnotesize\ttfamily\setstretch{1},
+   showstringspaces=false,
+   showspaces=false,
+   numbers=left,
+   numberstyle=\footnotesize\color{black!60},
+   numbersep=9pt,
+   frame=single,
+   rulecolor=\color{black!30},
+   tabsize=2,
+   breaklines=true,
+   breakatwhitespace=true,
+   showtabs=false,
+   captionpos=b,
+   xleftmargin=3.5ex
+}
+\AtBeginDocument{\renewcommand{\thelstnumber}{\arabic{lstnumber}}}
+
+% --- Custom Project Macros and Styling ---
+\usepackage{style/my-Equations}                         % Frequently used equations or symbols
+\usepackage{style/dissertation-macros}                  % Callout boxes, quotes, author notes, cleveref
+
+% --- Placeholder Text for Template Examples ---
+\usepackage{lipsum}
+
+% --- Graphics Path ---
+\graphicspath{{./}{./figures/}}
+
+% --- Internal Section Formatting for Frontmatter/Backmatter ---
+\makeatletter
+\renewcommand{\internalsection}[1]{%
+  \clearpage
+  \thispagestyle{plain}
+  \vspace*{2cm}
+  \section*{\raggedright\Huge\selectfont\bfseries #1}%
+  \vspace*{3em}
+  \addcontentsline{toc}{section}{#1}%
+}
+\makeatother
+
+% --- Footnotes in Chapter Headings ---
+\makeatletter
+\newcommand{\chapterfootnote}[1]{%
+  \ifx\@chapter@call\@true\relax
+    \refstepcounter{footnote}%
+    \raisebox{1.1ex}{\normalfont\large\thefootnote}%
+    \orig@footnotetext{#1}%
+  \fi
+}
+\makeatother
+
+% --- Physical Odd-Page (Recto) Chapter and Bodymatter Start ---
+\makeatletter
+\renewcommand{\cleardoublepage}{%
+  \clearpage
+  \ifodd\value{page}\else%
+    \null\thispagestyle{empty}\newpage
+  \fi
+}
+% Ensure bodymatter starts on an odd physical page (recto) following frontmatter
+\let\orig@bodymatter\bodymatter
+\renewcommand{\bodymatter}{%
+  \clearpage
+  \ifodd\value{truepage}%
+    \null\thispagestyle{empty}\clearpage
+  \fi
+  \orig@bodymatter
+}
+\makeatother

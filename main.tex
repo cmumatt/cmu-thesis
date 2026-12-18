@@ -1,0 +1,212 @@
+\documentclass[letterpaper,12pt]{article}
+\input{parts/preamble}
+
+\title{Comic Sans Considered Harmful}
+\author{Your Name}
+\degreetitle{Doctor of Philosophy}
+\discipline{Computer Science}
+\department{Biological Computartion Department}
+\college{Griffin School of Computer Science}
+\thesismonth{May}
+\thesisyear{2027}
+\trnumber{CMU-DPT-YY-NNNN} % technical report number (e.g. CMU-S3D-27-987)
+
+% Thesis Committee Members (up to 5 supported)
+\committeememberone{Shafi Goldwasser, Chair}
+\committeemembertwo{E. L. Konigsburg}
+\committeememberthree{Stephanie Kwolek}
+\committeememberfour{Joan Robinson (External Institution Name)}
+%\committeememberfive{whyyy did you do this?}
+
+% Optional: Grant and Funding Acknowledgement (appears below copyright on title page)
+\support{The work described in this dissertation was supported by the United States National Science Foundation under Grant No.~XXXXXXX. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author and do not necessarily reflect the views of the United States Government or any sponsoring organization.}
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\vspace*{\fill}
+\noindent\keywords{computer science, software engineering, human-computer interaction, doctoral dissertation, LaTeX template, Carnegie Mellon University}
+
+\frontmatter
+
+\begin{dedication}
+I miss my dog.
+\end{dedication}
+\vspace*{\fill}\newpage
+
+\begin{acknowledgments}
+\lipsum[1-2]
+\end{acknowledgments}
+\vspace*{\fill}\newpage
+
+\begin{abstract}
+\lipsum[3-5]
+\end{abstract}
+\newpage
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\bodymatter
+
+% =====================================================================
+% CHAPTER 1: INTRODUCTION
+% =====================================================================
+\chapter{Introduction}\label{chap:intro}
+
+\section{Motivation}\label{sec:motivation}
+
+Writing a doctoral dissertation is a significant milestone in any researcher's academic career. 
+As \citet{brooks1995mythical} famously observed in software engineering, complex intellectual efforts require careful structure and discipline.
+Similarly, formulating clear research questions, organizing supporting arguments, and communicating results with rigor are essential components of scholarship \citep{shannon1948mathematical}.
+
+\lipsum[1]
+
+\subsection{Research Context and Challenges}
+
+\lipsum[2]
+
+\begin{hightitle}{Definition: Foundational Concept}
+    Let $S = \langle D, O, \mathcal{R} \rangle$ be a specification tuple where $D$ represents the input domain, $O$ represents an evaluation oracle, and $\mathcal{R}$ denotes the set of admissible behavioral requirements. 
+    A system is defined as sound with respect to $S$ if and only if all executions produce valid judgments.
+\end{hightitle}
+
+\lipsum[3]
+
+\subsection{Collaborative Work and Author Notes}
+
+During the drafting process, you can leave structured editorial notes and TODOs using the provided annotation commands:
+
+\begin{itemize}
+    \item \todo{Verify that all related citations are up to date.}
+    \item \authornote{Here is an author comment using the custom note styling.}
+    \item \advisornote{Here is an advisor or collaborator feedback comment.}
+\end{itemize}
+
+\section{Quotations and Qualitative Data}
+
+For qualitative studies, interview transcripts, or literature callouts, two specialized quote environments are provided:
+
+\begin{longquote}
+    ``Simplicity is prerequisite for reliability. Complex systems inevitably harbor subtle failure modes that elude informal inspection.'' (\Citet{dijkstra1968goto})
+\end{longquote}
+
+\begin{participantquote}{Participant P07}
+    The new workflow significantly reduced the time I spent debugging configuration issues. Having everything organized in modular files made collaboration much easier.
+\end{participantquote}
+
+\section{Mathematical Formulations}
+
+Equations can be presented inline, such as $\sum_{i=1}^{n} x_i = X$, or as numbered equations for easy reference:
+
+\begin{equation}\label{eq:shannon_entropy}
+    H(X) = - \sum_{i=1}^{n} P(x_i) \log_2 P(x_i)
+\end{equation}
+
+In \Cref{eq:shannon_entropy}, $H(X)$ represents the information entropy of a discrete random variable $X$, following the formulation by \citet{shannon1948mathematical}.
+Additional common equations and mathematical macros are available in \texttt{style/my-Equations.sty}.
+
+\lipsum[4]
+
+% =====================================================================
+% CHAPTER 2: METHODOLOGY AND SYSTEM DESIGN
+% =====================================================================
+\chapter{Methodology and System Design}\label{chap:methodology}
+
+\section{System Overview}\label{sec:system_overview}
+
+\lipsum[5]
+
+As illustrated in \Cref{fig:architecture}, the pipeline processes input specifications through a central core before generating verified artifacts.
+Feedback from empirical evaluations dynamically guides subsequent iterations.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/sample-diagram.tikz}
+    \caption[Overview of the Proposed System Architecture]{Overview of the Proposed System Architecture. 
+    Specifications are processed through a modular core with integrated feedback loops.}
+    \label{fig:architecture}
+\end{figure}
+
+\lipsum[6]
+
+\section{Empirical Evaluation and Tabular Results}\label{sec:evaluation}
+
+Tables can be created using \texttt{booktabs} and \texttt{tabularx} to maintain clean, professional typography without vertical rules.
+
+\begin{table}[htbp]
+    \centering
+    \caption[Comparative Evaluation Across Systems]{Comparative Evaluation of Alternative Implementations Across Key Benchmarks.}
+    \label{tab:comparison}
+    \begin{tabularx}{\textwidth}{lcccc}
+        \toprule
+        \textbf{Configuration} & \textbf{Precision} & \textbf{Recall} & \textbf{F1 Score} & \textbf{Latency (ms)} \\
+        \midrule
+        Baseline A             & 0.742              & 0.681           & 0.710             & 142.3                 \\
+        Baseline B             & 0.815              & 0.774           & 0.794             & 98.7                  \\
+        Our System             & \textbf{0.938}     & \textbf{0.912}  & \textbf{0.925}    & \textbf{45.1}         \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+As summarized in \Cref{tab:comparison}, our approach achieves superior precision and recall while decreasing latency by over $50\%$ compared to Baseline B.
+Notice that in \Cref{tab:comparison}, captions are placed \textit{above} tables, whereas in \Cref{fig:architecture}, captions appear \textit{below} figures, adhering to standard CMU dissertation guidelines.
+
+\section{Code Listings}\label{sec:code_listings}
+
+Code listings can be embedded using the \texttt{lstlisting} environment with line numbers, syntax highlighting, and clean margins:
+
+\begin{lstlisting}[caption={Example Verification Loop Implementation in Python},label={lst:eval_loop}]
+def evaluate_pipeline(inputs, oracle):
+    """Executes the verification loop over candidate inputs."""
+    results = []
+    for item in inputs:
+        judgment = oracle.evaluate(item)
+        if judgment.is_valid():
+            results.append(judgment)
+        else:
+            handle_counterexample(item)
+    return results
+\end{lstlisting}
+
+Listing~\ref{lst:eval_loop} demonstrates how individual candidates are checked against the oracle.
+Line numbering continues cleanly without awkward chapter-number prefixes.
+
+\lipsum[7]
+
+\backmatter
+
+\bibliographystyle{plainnat}
+\bibliography{parts/refs}
+
+% =====================================================================
+% APPENDIX A: SUPPLEMENTARY MATERIAL
+% =====================================================================
+\appendix{Supplementary Evaluation Data}\label{app:supplementary}
+
+\section{Detailed Experimental Protocols}
+
+\lipsum[8]
+
+\begin{table}[htbp]
+    \centering
+    \caption[Hardware and Environment Specifications]{Hardware and Environment Specifications for Evaluation Experiments.}
+    \label{tab:hardware_specs}
+    \begin{tabularx}{\textwidth}{lX}
+        \toprule
+        \textbf{Component} & \textbf{Specification} \\
+        \midrule
+        Processor          & Apple Silicon / x86\_64 8-core CPU \\
+        Memory             & 32 GB Unified Memory \\
+        Operating System   & macOS / Ubuntu Linux 22.04 LTS \\
+        TeX Distribution   & TeX Live 2024 / MacTeX / Overleaf \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\lipsum[9]
+
+\end{document}
