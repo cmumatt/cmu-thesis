@@ -1,8 +1,6 @@
-Carnegie Mellon University Thesis Template (Matt Davis Edition)
+# Carnegie Mellon University Thesis Template (Matt Davis Edition)
 
-A battle-tested LaTeX template for doctoral dissertations and master's theses at Carnegie Mellon University.
-
-This template builds on the CMU thesis style guidelines and modernizes it for TeX Live and Overleaf so you can clone the repository and start writing immediately.
+A battle-tested LaTeX template for doctoral dissertations and master's theses at Carnegie Mellon University. Builds on the CMU thesis style guidelines and modernizes it for TeX Live and Overleaf so you can clone the repository and start writing immediately.
 
 ## Quick Start
 
